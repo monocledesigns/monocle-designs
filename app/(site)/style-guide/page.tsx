@@ -382,7 +382,6 @@ export default function StyleGuidePage() {
                     {item.name} · {item.size}px
                   </p>
                   <p className={`mt-3 ${item.className}`}>{item.sample}</p>
-                  {item.inUse ? <InUse>{item.inUse}</InUse> : null}
                 </li>
               ))}
             </ul>

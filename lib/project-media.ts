@@ -13,10 +13,16 @@ function safeSlug(slug: string) {
   return /^[a-z0-9-]+$/.test(slug) ? slug : null
 }
 
-function mediaDir(slug: string) {
+function projectDir(slug: string) {
   const safe = safeSlug(slug)
   if (!safe) return null
   return path.join(process.cwd(), "public", "projects", safe)
+}
+
+function projectFile(slug: string, filename: string) {
+  const safe = safeSlug(slug)
+  if (!safe || !/^[\w.-]+$/.test(filename)) return null
+  return path.join(process.cwd(), "public", "projects", safe, filename)
 }
 
 function sizeOf(file: string) {
@@ -94,15 +100,15 @@ function webpSize(buffer: Buffer) {
 }
 
 function photo(slug: string, filename: string): ProjectPhoto | undefined {
-  const dir = mediaDir(slug)
-  if (!dir) return undefined
-  const size = sizeOf(path.join(dir, filename))
+  const file = projectFile(slug, filename)
+  if (!file || !fs.existsSync(file)) return undefined
+  const size = sizeOf(file)
   if (!size || size.width < 1 || size.height < 1) return undefined
   return { src: `/projects/${slug}/${filename}`, ...size }
 }
 
 function files(slug: string) {
-  const dir = mediaDir(slug)
+  const dir = projectDir(slug)
   if (!dir || !fs.existsSync(dir)) return []
   return fs.readdirSync(dir).filter((name) => {
     return extensions.has(path.extname(name).toLowerCase())
