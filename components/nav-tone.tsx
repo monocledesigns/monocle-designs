@@ -70,7 +70,10 @@ function NavToneFromUrl() {
   const variant = params.get("v")
   const overlayStart =
     pathname === "/" &&
-    (variant === "2" || variant === "3" || variant === "4")
+    (variant === "2" ||
+      variant === "3" ||
+      variant === "3-all" ||
+      variant === "4")
   const splitStart = pathname === "/" && variant === "4"
   const markStart = pathname === "/" && variant === "5"
 

@@ -65,7 +65,15 @@ function WordsPhoto({
   )
 }
 
-export function HomeWords({ projects }: { projects: Project[] }) {
+export function HomeWords({
+  projects,
+  peek = false,
+  actions = "work",
+}: {
+  projects: Project[]
+  peek?: boolean
+  actions?: "work" | "enquire"
+}) {
   const [slide, setSlide] = useState({ active: 0, base: 0 })
   const project = projects[slide.active]
 
@@ -97,7 +105,14 @@ export function HomeWords({ projects }: { projects: Project[] }) {
 
   return (
     <OverlayHero>
-      <div className="relative h-svh min-h-[32rem] overflow-hidden">
+      <div
+        className={cn(
+          "relative overflow-hidden",
+          peek
+            ? "h-[calc(100svh-7.25rem)] min-h-[28rem] md:h-[calc(100svh-8rem)]"
+            : "h-svh min-h-[32rem]"
+        )}
+      >
         {projects.map((item, index) => (
           <WordsPhoto
             key={item.slug}
@@ -128,13 +143,30 @@ export function HomeWords({ projects }: { projects: Project[] }) {
                 spaces. Branding, furniture and the fitout, taken through to a
                 room people use.
               </p>
-              <div>
-                <Link
-                  href="/work"
-                  className="inline-block border border-paper px-6 py-3 font-display text-sm font-semibold uppercase tracking-tight text-paper transition-colors duration-300 hover:bg-paper hover:text-ink motion-reduce:transition-none"
-                >
-                  See all work
-                </Link>
+              <div className="flex flex-wrap gap-3">
+                {actions === "enquire" ? (
+                  <>
+                    <Link
+                      href="/process"
+                      className="inline-block border border-paper px-6 py-3 font-display text-sm font-semibold uppercase tracking-tight text-paper transition-colors duration-300 hover:bg-paper hover:text-ink motion-reduce:transition-none"
+                    >
+                      Our process
+                    </Link>
+                    <Link
+                      href="/contact"
+                      className="inline-block border border-paper px-6 py-3 font-display text-sm font-semibold uppercase tracking-tight text-paper transition-colors duration-300 hover:bg-paper hover:text-ink motion-reduce:transition-none"
+                    >
+                      Get in touch
+                    </Link>
+                  </>
+                ) : (
+                  <Link
+                    href="/work"
+                    className="inline-block border border-paper px-6 py-3 font-display text-sm font-semibold uppercase tracking-tight text-paper transition-colors duration-300 hover:bg-paper hover:text-ink motion-reduce:transition-none"
+                  >
+                    See all work
+                  </Link>
+                )}
               </div>
             </div>
           </div>

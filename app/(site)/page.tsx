@@ -150,6 +150,16 @@ export default async function HomePage() {
           ),
         },
         {
+          id: "3-all",
+          label: "Var 3, all",
+          content: (
+            <>
+              <HomeWords projects={projects} peek actions="enquire" />
+              <HomeBleed projects={projects} caption="paper" />
+            </>
+          ),
+        },
+        {
           id: "4",
           label: "Var 4",
           content: (
