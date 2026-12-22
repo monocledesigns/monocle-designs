@@ -7,7 +7,7 @@ import { HomeSplit } from "@/components/home-split"
 import { HomeWords } from "@/components/home-words"
 import { HeroTone } from "@/components/nav-tone"
 import { VariantFrame } from "@/components/variant-switcher"
-import { getFeaturedProjects } from "@/lib/content"
+import { getFeaturedProjects, getProjects } from "@/lib/content"
 
 export const dynamic = "force-dynamic"
 
@@ -22,6 +22,27 @@ function HomeIntro() {
           <br />
           for hospitality
         </h1>
+      </div>
+    </HeroTone>
+  )
+}
+
+function HomeIntroAll() {
+  return (
+    <HeroTone>
+      <div className="mx-auto max-w-content px-6 pt-16 pb-20 md:px-10 md:pt-24 md:pb-28">
+        <h1 className="font-display text-5xl font-semibold uppercase leading-[0.9] tracking-tight md:text-7xl lg:text-8xl">
+          A Sydney agency
+          <br />
+          with an appetite
+          <br />
+          for hospitality
+        </h1>
+        <p className="mt-8 max-w-measure text-lg leading-relaxed md:mt-10 md:text-xl">
+          Monocle Designs is a Sydney studio for bars, clubs and commercial
+          spaces. Branding, furniture and the fitout, taken through to a room
+          people use.
+        </p>
       </div>
     </HeroTone>
   )
@@ -67,7 +88,10 @@ function HomeClose() {
 }
 
 export default async function HomePage() {
-  const featured = await getFeaturedProjects()
+  const [featured, projects] = await Promise.all([
+    getFeaturedProjects(),
+    getProjects(),
+  ])
 
   return (
     <VariantFrame
@@ -91,6 +115,16 @@ export default async function HomePage() {
               <HomeIntro />
               <HomeBleed projects={featured} caption="scrim" />
               <HomeClose />
+            </>
+          ),
+        },
+        {
+          id: "1-all",
+          label: "Var 1, all",
+          content: (
+            <>
+              <HomeIntroAll />
+              <HomeBleed projects={projects} caption="olive" />
             </>
           ),
         },

@@ -25,7 +25,7 @@ function BleedImage({
   return (
     <Link
       href={`/work/${project.slug}`}
-      className={cn("relative block overflow-hidden bg-stone", className)}
+      className={cn("group relative block overflow-hidden bg-stone", className)}
     >
       {image ? (
         <Image
@@ -40,22 +40,22 @@ function BleedImage({
       ) : null}
       {caption === "olive" ? (
         <span className="absolute inset-x-0 bottom-0 bg-olive px-4 py-3 text-center text-paper md:px-6 md:py-4">
-          <span className="block text-sm tracking-[0.14em] uppercase">
+          <span className="block text-sm tracking-[0.14em] uppercase md:group-hover:font-bold">
             {project.title}
           </span>
           {place ? (
-            <span className="mt-1 block text-xs tracking-[0.12em] text-khaki uppercase">
+            <span className="mt-1 block text-xs tracking-[0.12em] text-khaki uppercase md:group-hover:font-bold">
               {place}
             </span>
           ) : null}
         </span>
       ) : (
         <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-4 pt-20 pb-4 text-center text-paper md:px-6 md:pb-6">
-          <span className="block text-sm tracking-[0.14em] uppercase">
+          <span className="block text-sm tracking-[0.14em] uppercase md:group-hover:font-bold">
             {project.title}
           </span>
           {place ? (
-            <span className="mt-1 block text-xs tracking-[0.12em] text-paper uppercase">
+            <span className="mt-1 block text-xs tracking-[0.12em] text-paper uppercase md:group-hover:font-bold">
               {place}
             </span>
           ) : null}
