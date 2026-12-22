@@ -48,13 +48,18 @@ const colours = [
 const poppinsWeights = [
   { name: "Regular", weight: "font-normal", value: "400" },
   { name: "Medium", weight: "font-medium", value: "500" },
-  { name: "Semibold", weight: "font-semibold", value: "600" },
+  {
+    name: "Semibold",
+    weight: "font-semibold",
+    value: "600",
+    inUse: "Headings, including the large titles.",
+  },
   { name: "Bold", weight: "font-bold", value: "700" },
   {
     name: "ExtraBold",
     weight: "font-extrabold",
     value: "800",
-    inUse: "Headings, including the large titles.",
+    note: "Shown to compare. Heavier than the headings need.",
   },
   {
     name: "Black",
@@ -70,7 +75,7 @@ const usedType = [
     face: "Poppins",
     token: "font-display",
     utilities:
-      "text-6xl md:text-8xl font-extrabold uppercase leading-none tracking-tight",
+      "text-6xl md:text-8xl font-semibold uppercase leading-none tracking-tight",
     light: "text-umber",
     dark: "text-paper",
     sample: "Our work",
@@ -81,7 +86,7 @@ const usedType = [
     face: "Poppins",
     token: "font-display",
     utilities:
-      "text-5xl md:text-7xl font-extrabold uppercase leading-none tracking-tight",
+      "text-5xl md:text-7xl font-semibold uppercase leading-none tracking-tight",
     light: "text-umber",
     dark: "text-paper",
     sample: "Our work",
@@ -146,7 +151,7 @@ const sizes = [
     size: "36 / 48",
     sample: "Our work",
     className:
-      "font-display text-4xl font-extrabold uppercase leading-none tracking-tight md:text-5xl",
+      "font-display text-4xl font-semibold uppercase leading-none tracking-tight md:text-5xl",
   },
   {
     name: "Lead",
@@ -278,16 +283,16 @@ export default function StyleGuidePage() {
       <p className="text-sm tracking-[0.16em] text-olive uppercase">
         For the build, and for Richie
       </p>
-      <h1 className="font-display mt-4 text-5xl font-extrabold uppercase leading-none tracking-tight text-umber md:text-7xl">
+      <h1 className="font-display mt-4 text-5xl font-semibold uppercase leading-none tracking-tight text-umber md:text-7xl">
         Style guide
       </h1>
       <p className="mt-6 max-w-measure text-lg leading-relaxed">
         The options on the table, with the ones already on the pages marked.
-        Headings are Poppins ExtraBold, including the large titles.
+        Headings are Poppins Semibold, including the large titles.
       </p>
 
       <section className="mt-20 border-t border-stone pt-10">
-        <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-umber">
+        <h2 className="font-display text-2xl font-semibold uppercase tracking-tight text-umber">
           Type
         </h2>
         <p className="mt-4 max-w-measure text-lg leading-relaxed">
@@ -390,7 +395,7 @@ export default function StyleGuidePage() {
       </section>
 
       <section className="mt-20 border-t border-stone pt-10">
-        <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-umber">
+        <h2 className="font-display text-2xl font-semibold uppercase tracking-tight text-umber">
           Colour
         </h2>
         <ul className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -413,7 +418,7 @@ export default function StyleGuidePage() {
       </section>
 
       <section className="mt-20 border-t border-stone pt-10">
-        <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-umber">
+        <h2 className="font-display text-2xl font-semibold uppercase tracking-tight text-umber">
           Spacing
         </h2>
         <p className="mt-4 max-w-measure text-lg leading-relaxed">
@@ -469,7 +474,7 @@ export default function StyleGuidePage() {
       </section>
 
       <section className="mt-20 border-t border-stone pt-10">
-        <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-umber">
+        <h2 className="font-display text-2xl font-semibold uppercase tracking-tight text-umber">
           Corners and shadow
         </h2>
         <div className="mt-8 flex flex-wrap gap-10">
@@ -496,7 +501,7 @@ export default function StyleGuidePage() {
       </section>
 
       <section className="mt-20 border-t border-stone pt-10">
-        <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-umber">
+        <h2 className="font-display text-2xl font-semibold uppercase tracking-tight text-umber">
           Motion
         </h2>
         <ul className="mt-6 max-w-measure space-y-4 text-lg leading-relaxed">
@@ -511,7 +516,7 @@ export default function StyleGuidePage() {
       </section>
 
       <section className="mt-20 border-t border-stone pt-10">
-        <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-umber">
+        <h2 className="font-display text-2xl font-semibold uppercase tracking-tight text-umber">
           Wordmark
         </h2>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
@@ -548,7 +553,7 @@ export default function StyleGuidePage() {
       </section>
 
       <section className="mt-20 border-t border-stone pt-10">
-        <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-umber">
+        <h2 className="font-display text-2xl font-semibold uppercase tracking-tight text-umber">
           Components
         </h2>
         <div className="mt-8 flex flex-wrap items-center gap-4">

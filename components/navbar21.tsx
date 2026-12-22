@@ -4,7 +4,14 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect } from "react"
 
-import { useOnHero } from "@/components/nav-tone"
+import {
+  useNavCompact,
+  useNavMark,
+  useNavOverlay,
+  useNavSplit,
+  useOnHero,
+} from "@/components/nav-tone"
+import { useVariantMenu } from "@/components/variant-switcher"
 import { cn } from "@/lib/utils"
 
 const links = [
@@ -28,13 +35,26 @@ function closeMenu() {
 export function Navbar21() {
   const pathname = usePathname()
   const umber = useOnHero()
+  const overlay = useNavOverlay()
+  const split = useNavSplit()
+  const mark = useNavMark()
+  const compact = useNavCompact()
+  const hideWordmark = mark && !compact
+  const variantMenu = useVariantMenu()
 
   useEffect(() => {
     closeMenu()
   }, [pathname])
 
   return (
-    <div className={cn("menu-root", umber && "is-umber")}>
+    <div
+      className={cn(
+        "menu-root",
+        umber && "is-umber",
+        overlay && "is-overlay",
+        split && "is-split"
+      )}
+    >
       <input id="site-menu" type="checkbox" className="menu-toggle" />
       <label htmlFor="site-menu" className="menu-button">
         <span className="sr-only">Menu</span>
@@ -43,29 +63,53 @@ export function Navbar21() {
           <span className="menu-line menu-line-b" />
         </span>
       </label>
-      <div className="h-[4.25rem] md:h-[4.75rem]" aria-hidden />
+      <div
+        className={cn(
+          "nav-spacer h-[3.25rem] md:h-[4.75rem]",
+          overlay && "hidden"
+        )}
+        aria-hidden
+      />
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-40 bg-umber",
-          umber ? "md:bg-umber" : "md:bg-stone"
+          "fixed inset-x-0 top-0 z-40 transition-colors duration-500 ease-out motion-reduce:transition-none",
+          overlay ? "bg-transparent" : umber ? "bg-umber" : "bg-stone"
         )}
       >
-        <div className="mx-auto flex max-w-content items-center justify-between px-6 py-3 md:px-10 md:py-4">
-          <Link href="/" className="inline-flex" onClick={closeMenu}>
-            <img
-              src="/brand/monocle-wordmark-dark.png"
-              alt="Monocle"
-              className="h-6 w-auto md:hidden"
-            />
-            <img
-              src={
-                umber
-                  ? "/brand/monocle-wordmark-dark.png"
-                  : "/brand/monocle-wordmark-light.png"
-              }
-              alt="Monocle"
-              className="hidden h-6 w-auto md:block"
-            />
+        <div className="mx-auto flex h-[3.25rem] max-w-content items-center justify-between px-6 md:h-auto md:px-10 md:py-4">
+          <Link
+            href="/"
+            aria-label="Monocle"
+            aria-hidden={hideWordmark}
+            tabIndex={hideWordmark ? -1 : undefined}
+            className={cn(
+              "relative inline-flex h-6",
+              hideWordmark && "pointer-events-none"
+            )}
+            onClick={closeMenu}
+          >
+            <span className="relative block h-6">
+              <img
+                src="/brand/monocle-wordmark-dark.png"
+                alt=""
+                className={cn(
+                  "h-6 w-auto transition-opacity duration-500 ease-out motion-reduce:transition-none",
+                  hideWordmark
+                    ? "opacity-0"
+                    : umber || overlay
+                      ? "opacity-100"
+                      : "opacity-0"
+                )}
+              />
+              <img
+                src="/brand/monocle-wordmark-light.png"
+                alt=""
+                className={cn(
+                  "absolute inset-0 h-6 w-auto transition-opacity duration-500 ease-out motion-reduce:transition-none",
+                  hideWordmark || umber || overlay ? "opacity-0" : "opacity-100"
+                )}
+              />
+            </span>
           </Link>
           <span className="size-11" aria-hidden />
         </div>
@@ -77,7 +121,7 @@ export function Navbar21() {
           </label>
           <div className="menu-panel" />
           <div className="relative mx-auto flex h-full w-full max-w-content flex-col items-end px-6 md:px-10">
-            <div className="h-[4.25rem] md:h-[4.75rem]" />
+            <div className="h-[3.25rem] md:h-[4.75rem]" />
             <nav
               aria-label="Pages"
               className="pointer-events-auto flex w-max max-w-full flex-1 flex-col items-end justify-center overflow-y-auto pr-3 pb-[max(2rem,env(safe-area-inset-bottom))] select-none"
@@ -97,7 +141,7 @@ export function Navbar21() {
                         className="group relative inline-block pb-3 md:pb-2"
                         onClick={closeMenu}
                       >
-                        <span className="menu-type font-display text-4xl font-extrabold uppercase leading-none tracking-tight md:text-5xl">
+                        <span className="menu-type font-display text-4xl font-semibold uppercase leading-none tracking-tight md:text-5xl">
                           {link.label}
                         </span>
                         <span
@@ -121,6 +165,33 @@ export function Navbar21() {
               >
                 Style guide
               </Link>
+              {variantMenu.variants.length > 0 ? (
+                <div
+                  className={cn(
+                    "mt-4 md:mt-6 md:flex md:w-auto md:flex-col md:items-end md:gap-1",
+                    variantMenu.variants.length > 1
+                      ? "grid w-[min(100%,18rem)] grid-cols-2 justify-items-stretch gap-x-2"
+                      : "flex justify-end"
+                  )}
+                >
+                  {variantMenu.variants.map((variant, index) => (
+                    <Link
+                      key={variant.id}
+                      href={variant.href}
+                      aria-current={
+                        variant.id === variantMenu.activeId ? "true" : undefined
+                      }
+                      className="menu-link menu-type inline-flex min-h-11 items-center justify-end px-2 text-sm tracking-[0.14em] uppercase md:min-h-0 md:px-0 md:py-1"
+                      style={{
+                        animationDelay: `${0.36 + (links.length + index) * 0.08}s`,
+                      }}
+                      onClick={closeMenu}
+                    >
+                      {variant.label}
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
             </nav>
           </div>
         </div>

@@ -1,8 +1,7 @@
 import type { SchemaTypeDefinition } from "sanity"
 
+import { category } from "./category"
+import { homepage } from "./homepage"
 import { project } from "./project"
 
-/**
- * Page singletons can be added here once a page has fields of its own.
- */
-export const schemaTypes: SchemaTypeDefinition[] = [project]
+export const schemaTypes: SchemaTypeDefinition[] = [homepage, project, category]

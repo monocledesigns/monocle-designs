@@ -115,6 +115,38 @@
     }
 }
 
+::selection {
+  background: var(--khaki);
+  color: var(--olive);
+}
+
+.bg-khaki::selection,
+.bg-khaki ::selection {
+  background: var(--umber);
+  color: var(--paper);
+}
+
+.bg-olive::selection,
+.bg-olive ::selection {
+  background: var(--khaki);
+  color: var(--umber);
+}
+
+@media (max-width: 767px) {
+  .menu-toggle:checked ~ .menu-sheet ::selection {
+    background: var(--umber);
+    color: var(--paper);
+  }
+}
+
+@media (min-width: 768px) {
+  .is-umber .menu-toggle:checked ~ .menu-sheet ::selection,
+  .is-overlay .menu-toggle:checked ~ .menu-sheet ::selection {
+    background: var(--umber);
+    color: var(--paper);
+  }
+}
+
 @keyframes menu-link-in {
   from {
     opacity: 0;
@@ -139,7 +171,7 @@
 .menu-button {
   position: fixed;
   z-index: 80;
-  top: 0.75rem;
+  top: 0.25rem;
   right: 1.5rem;
   display: flex;
   width: 2.75rem;
@@ -151,10 +183,11 @@
   touch-action: manipulation;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: color 0.3s ease-out 0.26s;
+  transition: color 0.5s ease-out;
 }
 
-.is-umber .menu-button {
+.is-umber .menu-button,
+.is-overlay .menu-button {
   color: var(--paper);
 }
 
@@ -163,7 +196,8 @@
   transition-delay: 0s;
 }
 
-.is-umber .menu-toggle:checked ~ .menu-button {
+.is-umber .menu-toggle:checked ~ .menu-button,
+.is-overlay .menu-toggle:checked ~ .menu-button {
   color: var(--ink);
 }
 
@@ -232,7 +266,8 @@
   pointer-events: auto;
 }
 
-.is-umber .menu-panel {
+.is-umber .menu-panel,
+.is-overlay .menu-panel {
   border-left-color: var(--olive);
   background: var(--khaki);
 }
@@ -245,7 +280,8 @@
   color: var(--paper);
 }
 
-.is-umber .menu-type {
+.is-umber .menu-type,
+.is-overlay .menu-type {
   color: var(--olive);
 }
 
@@ -253,7 +289,8 @@
   background: var(--paper);
 }
 
-.is-umber .menu-rule {
+.is-umber .menu-rule,
+.is-overlay .menu-rule {
   background: var(--olive);
 }
 
@@ -262,32 +299,6 @@
 }
 
 @media (max-width: 767px) {
-  .menu-button {
-    color: var(--paper);
-    transition-delay: 0.16s;
-  }
-
-  .menu-toggle:checked ~ .menu-button {
-    color: var(--ink);
-  }
-
-  .menu-panel {
-    border-left-color: var(--olive);
-    background: var(--khaki);
-  }
-
-  .menu-type {
-    color: var(--olive);
-  }
-
-  .menu-rule {
-    background: var(--olive);
-  }
-
-  .menu-toggle:checked ~ .menu-button {
-    transition-delay: 0s;
-  }
-
   .menu-sheet {
     transition-duration: 0.42s;
   }
@@ -298,6 +309,16 @@
 
   .menu-toggle:checked ~ .menu-sheet .menu-slide {
     transition-duration: 0.5s;
+  }
+}
+
+@media (max-width: 767px) {
+  .is-split header {
+    background: var(--umber);
+  }
+
+  .is-split .nav-spacer {
+    display: block;
   }
 }
 
@@ -322,12 +343,221 @@
   }
 }
 
+.variant-toggle {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.variant-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 70;
+  display: flex;
+  min-height: 4.25rem;
+  align-items: center;
+  justify-content: center;
+  border-top: 2px dashed #000;
+  background: #fff;
+  padding: 1rem 1rem max(1.6rem, calc(env(safe-area-inset-bottom) + 0.9rem));
+  color: #000;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 1rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.variant-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.variant-toggle:checked ~ .variant-sheet {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.variant-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.4);
+  cursor: pointer;
+}
+
+.variant-panel {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  max-height: min(80svh, 36rem);
+  overflow-y: auto;
+  border-top: 2px dashed #000;
+  background: #fff;
+  padding: 1rem 1rem max(1.25rem, env(safe-area-inset-bottom));
+  color: #000;
+  transform: translate3d(0, 100%, 0);
+  transition: transform 0.35s ease-out;
+}
+
+.variant-toggle:checked ~ .variant-sheet .variant-panel {
+  transform: translate3d(0, 0, 0);
+}
+
+@media (min-width: 768px) {
+  .variant-bar,
+  .variant-sheet {
+    display: none;
+  }
+}
+
+.hero-bar {
+  width: 0;
+  animation: hero-fill 6s linear forwards;
+}
+
+.hero-fade {
+  animation: hero-fade 1.2s ease-in-out forwards;
+}
+
+.hero-fade-out {
+  animation: hero-fade-out 1.2s ease-in-out forwards;
+}
+
+.hero-zoom {
+  animation: hero-zoom 7.2s ease-out forwards;
+}
+
+.hero-wipe-top {
+  clip-path: inset(0 100% 50% 0);
+  animation: hero-wipe-top 1s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.hero-wipe-bottom {
+  clip-path: inset(50% 0 0 100%);
+  animation: hero-wipe-bottom 1s cubic-bezier(0.76, 0, 0.24, 1) 0.08s forwards;
+}
+
+.hero-swipe {
+  animation: hero-swipe 1.1s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+.hero-swipe img {
+  animation: hero-settle 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-swipe-late,
+.hero-swipe-late img {
+  animation-delay: 0.14s;
+}
+
+@keyframes hero-fill {
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes hero-wipe-top {
+  to {
+    clip-path: inset(0 0 50% 0);
+  }
+}
+
+@keyframes hero-wipe-bottom {
+  to {
+    clip-path: inset(50% 0 0 0);
+  }
+}
+
+@keyframes hero-swipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .menu-button,
   .menu-line,
   .menu-slide,
-  .menu-link {
+  .menu-link,
+  .variant-panel,
+  .hero-bar,
+  .hero-fade,
+  .hero-fade-out,
+  .hero-wipe-top,
+  .hero-wipe-bottom,
+  .hero-zoom,
+  .hero-swipe,
+  .hero-swipe img {
     transition: none;
     animation: none;
+  }
+
+  .hero-wipe-top,
+  .hero-wipe-bottom {
+    clip-path: none;
+  }
+
+  .hero-fade {
+    opacity: 1;
+  }
+
+  .hero-fade-out {
+    opacity: 0;
+  }
+
+  .hero-bar {
+    width: 100%;
   }
 }

@@ -4,7 +4,6 @@ import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
 
-const venueTypes = ["Bar", "Club", "Restaurant", "Workplace", "Other"] as const
 const stages = ["New fitout", "Refurbishment", "Not sure yet"] as const
 const needs = [
   { value: "concept", label: "Concept only" },
@@ -14,7 +13,8 @@ const needs = [
 const fieldClass =
   "w-full border-0 border-b border-foreground/25 bg-transparent py-2 text-sm outline-none focus:border-foreground"
 
-export function EnquiryForm() {
+export function EnquiryForm({ categories }: { categories: string[] }) {
+  const venueTypes = [...categories, "Other"]
   const [sent, setSent] = useState(false)
 
   if (sent) {

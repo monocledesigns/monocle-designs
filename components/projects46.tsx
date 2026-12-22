@@ -1,33 +1,28 @@
 import Link from "next/link"
 
 import { ProjectCover } from "@/components/project-cover"
-import type { Project, VenueType } from "@/lib/projects"
+import type { Category, Project } from "@/lib/content"
 import { cn } from "@/lib/utils"
-
-const filters: Array<VenueType | "All"> = [
-  "All",
-  "Bar",
-  "Club",
-  "Restaurant",
-  "Workplace",
-]
 
 export function Projects46({
   projects,
+  categories,
   active,
 }: {
   projects: Project[]
-  active: (typeof filters)[number]
+  categories: Category[]
+  active: string
 }) {
   const visible =
-    active === "All"
+    active === "all"
       ? projects
-      : projects.filter((project) => project.venueType === active)
+      : projects.filter((project) => project.categorySlug === active)
+  const filters = [{ title: "All", slug: "all" }, ...categories]
 
   return (
     <section className="bg-paper">
       <div className="mx-auto w-full max-w-content px-6 py-16 md:px-10 md:py-20">
-        <h1 className="font-display text-6xl font-extrabold uppercase leading-none tracking-tight text-umber md:text-8xl">
+        <h1 className="font-display text-6xl font-semibold uppercase leading-none tracking-tight text-umber md:text-8xl">
           Our work
         </h1>
         <p className="mt-8 max-w-measure text-lg leading-relaxed">
@@ -40,11 +35,12 @@ export function Projects46({
           className="mt-14 flex flex-wrap gap-x-6 gap-y-2 border-b border-stone md:mt-20 md:gap-x-8"
         >
           {filters.map((filter) => {
-            const isActive = active === filter
-            const href = filter === "All" ? "/work" : `/work?venue=${filter}`
+            const isActive = active === filter.slug
+            const href =
+              filter.slug === "all" ? "/work" : `/work?category=${filter.slug}`
             return (
               <Link
-                key={filter}
+                key={filter.slug}
                 href={href}
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
@@ -52,7 +48,7 @@ export function Projects46({
                   isActive ? "text-ink" : "text-olive"
                 )}
               >
-                {filter}
+                {filter.title}
                 {isActive ? (
                   <span className="absolute inset-x-0 bottom-0 h-px bg-olive" />
                 ) : null}
@@ -66,7 +62,7 @@ export function Projects46({
             <li key={project.slug}>
               <Link href={`/work/${project.slug}`} className="group block">
                 <ProjectCover
-                  slug={project.slug}
+                  src={project.hero?.tile}
                   sizes="(min-width: 1024px) 36rem, (min-width: 640px) 50vw, 100vw"
                   className="bg-stone"
                 />
@@ -74,7 +70,9 @@ export function Projects46({
                   {project.title}
                 </h2>
                 <p className="mt-2 text-sm tracking-[0.12em] text-olive uppercase">
-                  {project.venueType} · {project.location} · {project.year}
+                  {[project.category, project.location, project.year]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </p>
               </Link>
             </li>

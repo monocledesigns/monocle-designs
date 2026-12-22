@@ -1,7 +1,16 @@
 "use client"
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { Suspense, type ReactNode } from "react"
+import { usePathname, useSearchParams } from "next/navigation"
+import {
+  createContext,
+  Suspense,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react"
 
 export type PageVariant = {
   id: string
@@ -9,51 +18,83 @@ export type PageVariant = {
   content: ReactNode
 }
 
+type VariantMenuItem = {
+  id: string
+  label: string
+  href: string
+}
+
+const VariantMenuContext = createContext<{
+  variants: VariantMenuItem[]
+  activeId: string | null
+  setVariants: (variants: VariantMenuItem[], activeId: string | null) => void
+} | null>(null)
+
+export function VariantMenuProvider({ children }: { children: ReactNode }) {
+  const [variants, setVariantItems] = useState<VariantMenuItem[]>([])
+  const [activeId, setActiveId] = useState<string | null>(null)
+  const setVariants = useCallback(
+    (next: VariantMenuItem[], nextActive: string | null) => {
+      setVariantItems(next)
+      setActiveId(nextActive)
+    },
+    []
+  )
+
+  const value = useMemo(
+    () => ({
+      variants,
+      activeId,
+      setVariants,
+    }),
+    [variants, activeId, setVariants]
+  )
+
+  return (
+    <VariantMenuContext.Provider value={value}>
+      {children}
+    </VariantMenuContext.Provider>
+  )
+}
+
+export function useVariantMenu() {
+  const menu = useContext(VariantMenuContext)
+  if (!menu) return { variants: [], activeId: null }
+  return menu
+}
+
 function VariantFrameInner({ variants }: { variants: PageVariant[] }) {
   const params = useSearchParams()
   const pathname = usePathname()
-  const router = useRouter()
+  const menu = useContext(VariantMenuContext)
+  const setVariants = menu?.setVariants
   const requested = params.get("v")
-  const active = variants.find((variant) => variant.id === requested) ?? variants[0]
+  const active =
+    variants.find((variant) => variant.id === requested) ?? variants[0]
 
-  function select(id: string) {
-    const next = new URLSearchParams(params.toString())
-    next.set("v", id)
-    router.replace(`${pathname}?${next.toString()}`, { scroll: false })
-  }
+  useEffect(() => {
+    if (!setVariants) return
+    setVariants(
+      variants.map((variant) => {
+        const next = new URLSearchParams(params.toString())
+        next.set("v", variant.id)
+        return {
+          id: variant.id,
+          label: variant.label,
+          href: `${pathname}?${next.toString()}`,
+        }
+      }),
+      active.id
+    )
+    return () => setVariants([], null)
+  }, [active.id, params, pathname, setVariants, variants])
 
-  return (
-    <>
-      {active.content}
-      <fieldset className="fixed bottom-4 left-4 z-50 w-48 border-2 border-dashed border-black bg-white p-3 font-sans text-black">
-        <legend className="bg-white px-1 text-[10px] font-medium tracking-wide uppercase">
-          Preview only
-        </legend>
-        <p className="mb-2 text-[10px] leading-tight">Not part of the site</p>
-        <div className="flex flex-col gap-1">
-          {variants.map((variant) => (
-            <label
-              key={variant.id}
-              className="flex cursor-pointer items-center gap-2 text-xs"
-            >
-              <input
-                type="radio"
-                name="page-variant"
-                checked={active.id === variant.id}
-                onChange={() => select(variant.id)}
-              />
-              {variant.label}
-            </label>
-          ))}
-        </div>
-      </fieldset>
-    </>
-  )
+  return <div key={active.id}>{active.content}</div>
 }
 
 export function VariantFrame({ variants }: { variants: PageVariant[] }) {
   return (
-    <Suspense fallback={variants[0]?.content}>
+    <Suspense fallback={null}>
       <VariantFrameInner variants={variants} />
     </Suspense>
   )

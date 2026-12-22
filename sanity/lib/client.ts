@@ -7,6 +7,6 @@ export const client = hasSanityConfig()
       projectId,
       dataset,
       apiVersion,
-      useCdn: true,
+      useCdn: false,
     })
   : null

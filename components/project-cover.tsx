@@ -1,19 +1,16 @@
 import Image from "next/image"
 
-import { projectHero } from "@/lib/project-media"
 import { cn } from "@/lib/utils"
 
 export function ProjectCover({
-  slug,
+  src,
   sizes,
   className,
 }: {
-  slug: string
+  src?: string | null
   sizes: string
   className?: string
 }) {
-  const src = projectHero(slug)
-
   return (
     <div className={cn("relative aspect-[4/3] overflow-hidden", className)}>
       {src ? (

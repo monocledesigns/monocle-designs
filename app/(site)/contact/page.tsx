@@ -1,12 +1,16 @@
 import type { Metadata } from "next"
 
 import { EnquiryForm } from "@/components/enquiry-form"
+import { getCategories } from "@/lib/content"
 
 export const metadata: Metadata = {
   title: "Contact",
 }
 
-export default function ContactPage() {
+export const dynamic = "force-dynamic"
+
+export default async function ContactPage() {
+  const categories = await getCategories()
   return (
     <div className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20">
       <h1 className="text-sm tracking-[0.18em] uppercase">Contact</h1>
@@ -49,7 +53,7 @@ export default function ContactPage() {
           about taking the project through the fitout.
         </p>
         <div className="mt-10">
-          <EnquiryForm />
+          <EnquiryForm categories={categories.map((category) => category.title)} />
         </div>
       </div>
     </div>

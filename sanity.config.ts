@@ -1,6 +1,9 @@
 "use client"
 
+import { HomeIcon } from "@sanity/icons/Home"
 import { ProjectsIcon } from "@sanity/icons/Projects"
+import { TagIcon } from "@sanity/icons/Tag"
+import { orderableDocumentListDeskItem } from "@sanity/orderable-document-list"
 import { visionTool } from "@sanity/vision"
 import { defineConfig } from "sanity"
 import { structureTool } from "sanity/structure"
@@ -16,18 +19,33 @@ export default defineConfig({
   basePath: "/studio",
   plugins: [
     structureTool({
-      structure: (S) =>
+      structure: (S, context) =>
         S.list()
           .title("Content")
           .items([
             S.listItem()
-              .title("Projects")
-              .icon(ProjectsIcon)
+              .title("Homepage")
+              .icon(HomeIcon)
               .child(
-                S.documentTypeList("project")
-                  .title("Projects")
-                  .defaultOrdering([{ field: "order", direction: "asc" }])
+                S.document()
+                  .schemaType("homepage")
+                  .documentId("homepage")
+                  .title("Homepage")
               ),
+            orderableDocumentListDeskItem({
+              type: "project",
+              title: "Projects",
+              icon: ProjectsIcon,
+              S,
+              context,
+            }),
+            orderableDocumentListDeskItem({
+              type: "category",
+              title: "Categories",
+              icon: TagIcon,
+              S,
+              context,
+            }),
           ]),
     }),
     visionTool({ defaultApiVersion: apiVersion }),

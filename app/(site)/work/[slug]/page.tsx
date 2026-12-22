@@ -3,22 +3,19 @@ import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
-import { projectHero, projectImages } from "@/lib/project-media"
-import { getNextProject, getProject, projects } from "@/lib/projects"
+import { getNextProject, getProject } from "@/lib/content"
 
 type PageProps = {
   params: Promise<{ slug: string }>
 }
 
-export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }))
-}
+export const dynamic = "force-dynamic"
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  const project = getProject(slug)
+  const project = await getProject(slug)
   if (!project) {
     return { title: "Project" }
   }
@@ -27,19 +24,21 @@ export async function generateMetadata({
 
 export default async function ProjectPage({ params }: PageProps) {
   const { slug } = await params
-  const project = getProject(slug)
+  const project = await getProject(slug)
   if (!project) {
     notFound()
   }
 
-  const next = getNextProject(project.slug)
-  const hero = projectHero(project.slug)
-  const images = projectImages(project.slug)
+  const next = await getNextProject(project.slug)
+  const hero = project.hero
+  const images = project.images
 
   return (
     <article className="mx-auto max-w-content px-6 py-16 md:px-10 md:py-20">
       <p className="text-olive text-xs tracking-[0.16em] uppercase">
-        {project.venueType} · {project.location} · {project.year}
+        {[project.category, project.location, project.year]
+          .filter(Boolean)
+          .join(" · ")}
       </p>
       <h1 className="mt-3 text-3xl font-medium tracking-tight md:text-5xl">
         {project.title}
@@ -50,7 +49,7 @@ export default async function ProjectPage({ params }: PageProps) {
       {hero ? (
         <Image
           src={hero.src}
-          alt=""
+          alt={hero.alt}
           width={hero.width}
           height={hero.height}
           sizes="(min-width: 1280px) 1200px, 100vw"
@@ -64,9 +63,9 @@ export default async function ProjectPage({ params }: PageProps) {
         <div className="mt-8 flex flex-col gap-8">
           {images.map((image) => (
             <Image
-              key={image.src}
+              key={image.id}
               src={image.src}
-              alt=""
+              alt={image.alt}
               width={image.width}
               height={image.height}
               sizes="(min-width: 1280px) 1200px, 100vw"
